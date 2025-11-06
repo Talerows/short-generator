@@ -16,7 +16,17 @@ os.makedirs(TMP_DIR, exist_ok=True)
 async def listar_voces_espanol():
     """Lista todas las voces en español disponibles en Edge TTS."""
     voces = await edge_tts.list_voices()
-    voces_es = [v for v in voces if v["ShortName"].startswith("es-")]
+    voces_es = [
+    {
+        "ShortName": v["ShortName"],
+        "Gender": v["Gender"],
+        "LocalName": v["LocalName"],
+        "LocaleName": v["LocaleName"]
+    } for v in voces if v["ShortName"].startswith("es-")
+    ]
+    # voces_es = [
+    # v for v in voces if v["ShortName"].startswith("es-")
+    # ]
 
     # print("🎧 Voces disponibles en español:\n")
     # for i, voz in enumerate(voces_es, 1):

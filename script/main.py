@@ -9,6 +9,7 @@ from . import atlas
 from . import app3
 from . import assambly
 from .audio_selector import return_mood_list
+from .tts import listar_voces_espanol
 
 SHARED_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..","shared_data"))
 app = FastAPI(title="Ejemplo API", version="1.0.0")
@@ -103,7 +104,13 @@ async def get_video(video_name: str):
 @app.get("/return_mood_list/")
 def get_atlas_status(name_value: str = None):
     return return_mood_list()
-   
+
+@app.get("/listar_voces_espanol/")
+async def get_atlas_status():
+    return await listar_voces_espanol()
+
+
+
 # @app.post("/upload/")
 # async def upload_file(file: UploadFile = File(...)):
 #     # Validate file type

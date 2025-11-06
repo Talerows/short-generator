@@ -46,8 +46,12 @@ GET  http://localhost:8000/status/test_image
 
 ###
 GET  http://localhost:8000/video/test_multi.mp4
+
 ###
 GET  http://localhost:8000/return_mood_list
+
+###
+GET  http://localhost:8000/listar_voces_espanol
 ### Enviar un archivo
 POST http://localhost:8000/upload
 Content-Type: multipart/form-data; boundary=----WebKitFormBoundary

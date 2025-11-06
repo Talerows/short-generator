@@ -7,7 +7,8 @@
 
 # --- Archivos compilados / caché ---
 __pycache__/
-.env/
+.env
+.DS_Store
 
 shared_data/*
 
