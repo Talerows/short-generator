@@ -1,0 +1,21 @@
+{
+    "config":{
+            "nombre":"test_multi",
+            "mood":"mindfulness"
+        },
+    "scenes": [   
+            {
+                "dialogo":"\"LA IMAGINACÍON ES MÁS IMPORTANTE QUE EL CONOCIMIENTO\", fue dicha por Albert Einstein es 1929! - ",
+                "bg_url":["https://videos.pexels.com/video-files/4040354/4040354-hd_720_1280_60fps.mp4"]
+            },
+            {
+                "dialogo":"Einstein dijo esta frase en una entrevista para la revista 'Saturday Evening Post', enfatizando el valor de la creatividad en el proceso científico. Aunque el conocimiento es limitado a lo que ya sabemos, la imaginación abre puertas a lo que podría ser descubierto.",
+                "bg_url":["https://videos.pexels.com/video-files/4861239/4861239-hd_720_1366_25fps.mp4","https://videos.pexels.com/video-files/4040354/4040354-hd_720_1280_60fps.mp4"]
+            },
+            {
+                "dialogo":"Esta visión era coherente con sus propios métodos, pues muchas de sus teorías surgieron primero como pensamientos experimentales antes de ser validadas científicamente. En un mundo dominado por lo técnico, Einstein reivindicaba lo creativo.",
+                "bg_url":["https://videos.pexels.com/video-files/3992470/3992470-hd_720_1366_50fps.mp4"],
+                "time_out": 1.7
+            }
+        ]
+}

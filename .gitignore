@@ -1,16 +1,17 @@
 *.jpg
+*.png
 *.mp3
 *.wav
-*.flac
-*.ogg
-*.m4a
+*.mp4
+*.srt
 
 # --- Archivos compilados / caché ---
 __pycache__/
-script/shared_data/*
-
-# --- Archivos de entorno virtual ---
 .env/
 
+shared_data/*
+
+
+!shared_data/.gitkeep
 !script/static/
 !script/static/**

@@ -1,0 +1,88 @@
+POST http://localhost:8000/create_short
+Content-Type: application/json
+
+{
+    "config":{
+            "nombre":"test_multi"
+        },
+    "scenes": [   
+            {
+                "dialogo":"\"LA IMAGINACÍON ES MÁS IMPORTANTE QUE EL CONOCIMIENTO\", fue dicha por Albert Einstein es 1929! - ",
+                "bg_url":["https://videos.pexels.com/video-files/4040354/4040354-hd_720_1280_60fps.mp4"]
+            },
+            {
+                "dialogo":"Einstein dijo esta frase en una entrevista para la revista 'Saturday Evening Post', enfatizando el valor de la creatividad en el proceso científico. Aunque el conocimiento es limitado a lo que ya sabemos, la imaginación abre puertas a lo que podría ser descubierto.",
+                "bg_url":["https://videos.pexels.com/video-files/4861239/4861239-hd_720_1366_25fps.mp4","https://videos.pexels.com/video-files/4040354/4040354-hd_720_1280_60fps.mp4"]
+            },
+            {
+                "dialogo":"Esta visión era coherente con sus propios métodos, pues muchas de sus teorías surgieron primero como pensamientos experimentales antes de ser validadas científicamente. En un mundo dominado por lo técnico, Einstein reivindicaba lo creativo.",
+                "bg_url":["https://videos.pexels.com/video-files/3992470/3992470-hd_720_1366_50fps.mp4"],
+                "time_out": 1.7
+            }
+        ]
+}
+###
+
+POST http://localhost:8000/create_short
+Content-Type: application/json
+
+{
+    "config":{
+            "nombre":"test_image",
+            "mood":"rage"
+        },
+    "scenes": [   
+            {
+                "dialogo":"\"LA IMAGINACÍON ES MÁS IMPORTANTE QUE EL CONOCIMIENTO\", fue dicha por Albert Einstein es 1929! - ",
+                "bg_url":["https://images.pexels.com/photos/1578382/pexels-photo-1578382.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+                    "https://images.pexels.com/photos/10967/pexels-photo-10967.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"]
+            }
+        ]
+}
+###
+
+###
+GET  http://localhost:8000/status/test_image
+
+###
+GET  http://localhost:8000/video/test_multi.mp4
+###
+GET  http://localhost:8000/return_mood_list
+### Enviar un archivo
+POST http://localhost:8000/upload
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+
+------WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="test.mp4"
+Content-Type: video/mp4
+
+< ./test.mp4
+------WebKitFormBoundary--
+
+###
+GET http://localhost:3123/api/voices
+
+###
+POST http://localhost:3123/api/short-video
+Content-Type: application/json
+
+{
+    "scenes": [
+    {
+        "text": "Life is what happens while you're busy making other plans",
+        "searchTerms": ["hope","happy"]
+    },
+    {
+        "text": "This phrase was popularized by John Lennon in his song 'Beautiful Boy (Darling Boy)', dedicated to his son Sean. Lennon, who had temporarily stepped away from music to focus on his family, expresses here a reflection on how the present often slips away while we are busy projecting the future. ",
+        "searchTerms": ["forest"]
+    },
+    {
+        "text": "In the last years of his life, after a career marked by fame and introspection, Lennon adopted a more serene and mindful view of the present moment",
+        "searchTerms": ["ocean"]
+    }
+    ],
+    "config": {
+      "paddingBack": 1500,
+      "music": "euphoric/high"
+    }
+}

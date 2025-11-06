@@ -1,0 +1,14 @@
+
+services:
+  api:
+      build:
+        context: .
+      container_name: short-generator-api
+      volumes:
+        - ./shared_data:/app/shared_data   #here is the output video files
+      restart: "no"
+      ports:
+        - "8000:8000"
+
+# docker-compose up -d
+# docker-compose up --build
