@@ -5,6 +5,8 @@
 *.mp4
 *.srt
 
+tiktok.py
+
 # --- Archivos compilados / caché ---
 __pycache__/
 .env
@@ -12,7 +14,8 @@ __pycache__/
 
 shared_data/*
 
-
+!en.png
+!es.png
 !shared_data/.gitkeep
 !script/static/
 !script/static/**

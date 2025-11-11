@@ -102,9 +102,10 @@ def add_sub_a_clip_from_srt(ruta_archivo_srt: str, divide_by_phrases: bool = Fal
     Returns:
         list[TextClip]: Un array con un TextClip por cada entrada SRT.
     """
-
     obj_sub = []
-
+    if divide_by_phrases is None:
+        print (f"divide_by_phrases is not define - no subtitle will be added to video")
+        return obj_sub
     try:
         with open(f"{TMP_DIR}/{ruta_archivo_srt}", 'r', encoding='utf-8') as f:
             contenido = f.read()
@@ -201,9 +202,8 @@ def get_bg_resourse(urls: list, duration: float = None):
                 print(f"Error al descargar: {url}")
     return (None, None)
 
-async def voice_synthetize(dialogo: str, nombre: str) -> list[dict]:
+async def voice_synthetize(dialogo: str, nombre: str, voz :str) -> list[dict]:
     # voz = "es-PY-TaniaNeural"
-    voz = "es-CO-SalomeNeural"
     # texto_locutor = """
     # "LA IMAGINACÍON ES MÁS IMPORTANTE QUE EL CONOCIMIENTO", fue dicha por Albert Einstein es 1929 - 
     # Einstein dijo esta frase en una entrevista para la revista 'Saturday Evening Post', enfatizando el valor de la creatividad en el proceso científico. Aunque el conocimiento es limitado a lo que ya sabemos, la imaginación abre puertas a lo que podría ser descubierto. Esta visión era coherente con sus propios métodos, pues muchas de sus teorías surgieron primero como pensamientos experimentales antes de ser validadas científicamente. En un mundo dominado por lo técnico, Einstein reivindicaba lo creativo."
@@ -366,7 +366,7 @@ def video_render(texto: str, nombre: str, duracion: float | None = None ,subtitl
     video.write_videofile(f"{TMP_DIR}/{nombre}.mp4", fps=24, codec="libx264", audio_codec="aac")
     return (nombre,video.duration)
     
-def arguments_check(dialogo,nombre,bg_url,time_out):
+def arguments_check(dialogo,nombre,bg_url,time_out,voz,subtitles_by_sentence):
     arguments = {}
 
     if (dialogo and nombre and bg_url):
@@ -383,15 +383,25 @@ def arguments_check(dialogo,nombre,bg_url,time_out):
             arguments["time_out"] = 0.0
     else:
         arguments["time_out"] = 0.0
+        
+    # Agregar voz si existe
+    if voz:
+        try:
+            arguments["voz"] = voz
+        except (ValueError, TypeError):
+            arguments["voz"] = None
+    else:
+        arguments["voz"] = None
             
     if bg_url:
-
         try:
             import ast
             arguments["bg_url"] = ast.literal_eval(bg_url)
         except (ValueError, TypeError):
             arguments["bg_url"] = []
-   
+            
+    arguments["subtitles_by_sentence"] = subtitles_by_sentence
+    
     return arguments
 
 async def main(argv=None):
@@ -400,10 +410,12 @@ async def main(argv=None):
     parser.add_argument("--nombre", help="nombre", default='nombre')
     parser.add_argument("--bg_url", help="background url [image or video]", default='https://images.pexels.com/photos/799443/pexels-photo-799443.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800')
     parser.add_argument('--time_out', help="tiempo extra desde el final del dialogo y el fina ldel video", default=0)
+    parser.add_argument('--voz', help="voz que se utilizara en el video", default=None)
+    parser.add_argument('--subtitles_by_sentence', help="tipo de sub para el video", default=False)
 
     args = parser.parse_args(argv)
 
-    arguments = arguments_check(args.dialogo,args.nombre,args.bg_url,args.time_out)
+    arguments = arguments_check(args.dialogo,args.nombre,args.bg_url,args.time_out,args.voz,args.subtitles_by_sentence)
     pprint(arguments)
 
     print(f'\033[95m[Started]\033[0m {arguments["nombre"]}')
@@ -413,10 +425,10 @@ async def main(argv=None):
 
     # bg_is_video = get_bg_resourse("https://videos.pexels.com/video-files/4040354/4040354-hd_720_1280_60fps.mp4")
     # bg_is_video = False
-    audio_info = await voice_synthetize(arguments["dialogo"], arguments["nombre"])
+    audio_info = await voice_synthetize(arguments["dialogo"], arguments["nombre"], arguments["voz"])
     subtitles , duration = audio_info
     bg_is_video , number_resources = get_bg_resourse(arguments["bg_url"], duration)
-    subtitles = add_sub_a_clip_from_srt(f'{arguments["nombre"]}.srt', divide_by_phrases=True)
+    subtitles = add_sub_a_clip_from_srt(f'{arguments["nombre"]}.srt', arguments["subtitles_by_sentence"])
     video_data = video_render(
         texto = arguments["dialogo"], 
         nombre = arguments["nombre"],

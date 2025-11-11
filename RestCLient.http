@@ -3,7 +3,8 @@ Content-Type: application/json
 
 {
     "config":{
-            "nombre":"test_multi"
+            "nombre":"test_multi",
+            "subtitles_by_sentence": true
         },
     "scenes": [   
             {
@@ -40,6 +41,25 @@ Content-Type: application/json
         ]
 }
 ###
+
+POST http://localhost:8000/create_short
+Content-Type: application/json
+
+{
+    "config":{
+            "nombre":"test_image-en",
+            "mood":"mindfulness",
+            "voz":"en-GB-OliverNeural",
+            "subtitles_by_sentence": true
+        },
+    "scenes": [   
+            {
+                "dialogo":"\"Now i can speak english \", is it not great? - ",
+                "bg_url":["https://images.pexels.com/photos/1578382/pexels-photo-1578382.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+                    "https://images.pexels.com/photos/10967/pexels-photo-10967.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"]
+            }
+        ]
+}
 
 ###
 GET  http://localhost:8000/status/test_image

@@ -81,21 +81,29 @@ def main_from_dict(objetos: dict):
         mood = None
     print (f"mood: {mood}")
 
+    try:
+        voz = objetos["config"].get("voz", None)
+    except ValueError:
+        voz = None
+
     videos_data = []
     for i, scene in enumerate(objetos["scenes"]):
         bg_url = f'{scene["bg_url"]}'
         dialogo = f'{scene["dialogo"]}'
         name = f'{objetos["config"]["nombre"]}_tmp_{i}'
+        subtitles_by_sentence = f'{objetos["config"].get("subtitles_by_sentence", None)}'
 
         argv = [
             "--nombre", name,
             "--dialogo", dialogo,
-            "--bg_url", bg_url
+            "--bg_url", bg_url,
+            "--voz", voz,
+            "--subtitles_by_sentence" , subtitles_by_sentence
         ]
         if "time_out" in scene:
             argv.append("--time_out")
             argv.append(str(scene["time_out"]))
-        print(argv)
+        print(f"argv - {argv} ")
         video_data = asyncio.run(app3.main(argv))
         videos_data.append(video_data)
     # videos_data = [('test_multi_tmp_0', 7.0), ('test_multi_tmp_1', 15.98), ('test_multi_tmp_2', 16)]

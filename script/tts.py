@@ -24,25 +24,26 @@ async def listar_voces_espanol():
         "LocaleName": v["LocaleName"]
     } for v in voces if v["ShortName"].startswith("es-")
     ]
-    # voces_es = [
-    # v for v in voces if v["ShortName"].startswith("es-")
-    # ]
+    return voces_es
 
-    # print("🎧 Voces disponibles en español:\n")
-    # for i, voz in enumerate(voces_es, 1):
-        # print(f"{i}. {voz['ShortName']} — ({voz['Gender']})")
-
+async def listar_voces_ingles():
+    voces = await edge_tts.list_voices()
+    voces_es = [
+    {
+        "ShortName": v["ShortName"],
+        "Gender": v["Gender"],
+        "LocalName": v["LocalName"],
+        "LocaleName": v["LocaleName"]
+    } for v in voces if v["ShortName"].startswith("en-")
+    ]
     return voces_es
 
 
-async def generar_audio(texto: str, voz: str, output_audio: str = None ,output_str: str = None):
-    """Genera un archivo de audio a partir de texto usando una voz específica."""
-    communicate = edge_tts.Communicate(texto, voz, rate="+5%", boundary="WordBoundary")
-    # communicate = edge_tts.Communicate(texto, voz, rate="+5%", boundary="SentenceBoundary")
+async def generar_audio(texto: str, voz: str = None, output_audio: str = None ,output_str: str = None):
 
-    # Verificar si existe; si no, crearla
-    
-    
+    if not voz:
+        voz = "es-CO-SalomeNeural"
+   
     if not output_audio:
         AUDIO_FILE_NAME = f"{TMP_DIR}/{voz}.mp3"
     else:
@@ -55,7 +56,7 @@ async def generar_audio(texto: str, voz: str, output_audio: str = None ,output_s
     
     subtitles = []
     audio_data = b""
-
+    communicate = edge_tts.Communicate(texto, voz, rate="+5%", boundary="WordBoundary")
     async for message in communicate.stream():
 
         if message["type"] == "audio":
